@@ -21,6 +21,11 @@ FranchiseIQ is designed for franchise headquarters, regional managers and franch
 - Responsive franchise network command dashboard shell with clearly illustrative sample data.
 - Dockerfiles, Docker Compose, GitHub Actions CI, architecture/security docs and product roadmap.
 
+## M4 assurance and intelligence
+- Versioned inspection templates, weighted compliance scoring, critical-risk escalation and automatically generated corrective actions.
+- Evidence reference metadata, assigned remediation, reviewer verification and rework lifecycle.
+- Regional KPI scorecards with explainable inspection, corrective-action and multi-currency financial measures.
+
 ## Local development
 Requirements: Node.js 22+, npm, and MongoDB 7+.
 
