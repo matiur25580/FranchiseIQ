@@ -1,3 +1,32 @@
 # FranchiseIQ
 
-Enterprise franchise operations and performance intelligence platform. Initial repository bootstrap.
+**Enterprise Franchise Operations & Performance Intelligence Platform**
+
+FranchiseIQ is designed for franchise headquarters, regional managers and franchise operators who need a consistent view of multi-location performance, onboarding, commercial operations and compliance.
+
+## M1 foundation delivered in this branch
+- npm workspaces monorepo with React 19 + TypeScript + Vite and Express + TypeScript.
+- MongoDB/Mongoose connection lifecycle and Zod-validated environment configuration.
+- Helmet, restricted CORS, JSON payload limits, centralized errors and versioned API health endpoint.
+- Responsive franchise network command dashboard shell with clearly illustrative sample data.
+- Dockerfiles, Docker Compose, GitHub Actions CI, architecture/security docs and product roadmap.
+
+## Local development
+Requirements: Node.js 22+, npm, and MongoDB 7+.
+
+1. Copy .env.example to .env.
+2. Start MongoDB locally or run docker compose up -d mongo.
+3. Run npm install.
+4. Run npm run dev.
+
+Client: http://localhost:5174 · API: http://localhost:4100/api/v1 · Health: http://localhost:4100/api/v1/health
+
+## Validation
+- npm run typecheck
+- npm test
+- npm run build
+
+## Product scope and limitations
+The M1 dashboard is a static UI foundation populated with illustrative data. It does not yet authenticate users, store franchise records, calculate royalties, manage agreements, or provide operational/compliance workflows. Those capabilities are staged in the roadmap. No external integration, payment processing, or deployment is included.
+
+See docs/architecture.md, docs/security.md, and docs/roadmap.md.
