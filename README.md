@@ -4,7 +4,12 @@
 
 FranchiseIQ is designed for franchise headquarters, regional managers and franchise operators who need a consistent view of multi-location performance, onboarding, commercial operations and compliance.
 
-## M1 foundation delivered in this branch
+## M1 foundation
+- React + TypeScript + Vite and Express + TypeScript workspaces.
+- MongoDB/Mongoose lifecycle, validated environment, security baseline, Docker, CI and documentation.
+- Responsive dashboard shell with illustrative sample data.
+
+## M2 identity and franchise network delivered in this branch
 - npm workspaces monorepo with React 19 + TypeScript + Vite and Express + TypeScript.
 - MongoDB/Mongoose connection lifecycle and Zod-validated environment configuration.
 - Helmet, restricted CORS, JSON payload limits, centralized errors and versioned API health endpoint.
