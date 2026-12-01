@@ -9,3 +9,9 @@
 
 ## Before production
 Implement authenticated identity, server-derived tenant context, RBAC, rate limits, request correlation, structured redacted logging, secret rotation, TLS, backup/restore validation, and security testing. M1 has no authenticated business APIs and the dashboard is a static foundation preview.
+
+## M3 commercial controls
+- Commercial records are scoped to the authenticated organization; franchisee, agreement, location and member references are validated against that tenant.
+- Agreement document references are opaque metadata only. No upload or document retrieval endpoint is provided.
+- Financial period values use integer minor currency units and a versioned schedule snapshot; status changes are role-gated and audited. A `paid` status records a reconciliation reference only and does not initiate a payment.
+- Workforce overlap checks and inventory non-negative stock guards are enforced by the API. Stock movements are append-only at the API layer, not tamper-proof against privileged database operators.
