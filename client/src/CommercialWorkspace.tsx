@@ -35,7 +35,7 @@ export default function CommercialWorkspace({token,franchisees,locations}:{token
  const createShift=(e:FormEvent)=>submit(e,async()=>{await api("/locations/"+selectedLocation+"/shifts",token,{method:"POST",body:JSON.stringify({...shiftForm,startsAt:new Date(shiftForm.startsAt).toISOString(),endsAt:new Date(shiftForm.endsAt).toISOString()})});setShiftForm({...shiftForm,roleTitle:""});await refreshLocation(selectedLocation);});
  const createItem=(e:FormEvent)=>submit(e,async()=>{await api("/locations/"+selectedLocation+"/inventory",token,{method:"POST",body:JSON.stringify({...itemForm,reorderLevel:Number(itemForm.reorderLevel),openingQuantity:Number(itemForm.openingQuantity)})});setItemForm({...itemForm,sku:"",name:""});await refreshLocation(selectedLocation);});
  const recordMovement=(e:FormEvent)=>submit(e,async()=>{await api("/inventory/"+movement.itemId+"/movements",token,{method:"POST",body:JSON.stringify({...movement,delta:Number(movement.delta)})});setMovement({...movement,delta:"",reason:"",reference:""});await refreshLocation(selectedLocation);});
- const members=async()=>api<{data:Array<{_id:string;name:string;email:string}>}>("/members",token).catch(()=>({data:[]}));
+ const members=async()=>api<{data:Array<{_id:string;name:string;email:string}>}>("/workforce-members",token).catch(()=>({data:[]}));
  const [team,setTeam]=useState<Array<{_id:string;name:string;email:string}>>([]);
  useEffect(()=>{members().then(x=>setTeam(x.data));},[token]);
  const activePartners=franchisees.filter(x=>["onboarding","active"].includes(x.status));
