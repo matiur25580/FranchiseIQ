@@ -39,6 +39,9 @@ export default function CommercialWorkspace({token,franchisees,locations}:{token
  const [team,setTeam]=useState<Array<{_id:string;name:string;email:string}>>([]);
  useEffect(()=>{members().then(x=>setTeam(x.data));},[token]);
  const activePartners=franchisees.filter(x=>["onboarding","active"].includes(x.status));
+ const agreementPartner=agreements.find(x=>x._id===selectedAgreement)?.franchiseeId;
+ const agreementPartnerId=typeof agreementPartner==="object"?agreementPartner._id:agreementPartner;
+ const agreementLocations=locations.filter(x=>x.status==="active"&&String(typeof x.franchiseeId==="object"?(x.franchiseeId as { _id?:string })._id:x.franchiseeId)===String(agreementPartnerId));
  return <section className="commercial-workspace" id="commercial">
   <div className="commercial-title"><div><p className="eyebrow">03 / COMMERCIAL OPERATIONS</p><h2>Agreements, royalties & field resources</h2><p className="muted">Track contract terms, versioned royalty rules, financial submissions, staffing and stock.</p></div></div>
   {error&&<p className="error banner">{error}</p>}
@@ -70,7 +73,7 @@ export default function CommercialWorkspace({token,franchisees,locations}:{token
     {selectedAgreement&&<><form className="entry-form" onSubmit={createPeriod}>
      <div className="commercial-row"><label>Period from<input required type="date" value={periodForm.periodStart} onChange={e=>setPeriodForm({...periodForm,periodStart:e.target.value})}/></label><label>Period to<input required type="date" value={periodForm.periodEnd} onChange={e=>setPeriodForm({...periodForm,periodEnd:e.target.value})}/></label></div>
      <div className="commercial-row"><label>Gross sales<input required type="number" min="0" step="0.01" value={periodForm.grossSales} onChange={e=>setPeriodForm({...periodForm,grossSales:e.target.value})}/></label><label>Net sales<input required type="number" min="0" step="0.01" value={periodForm.netSales} onChange={e=>setPeriodForm({...periodForm,netSales:e.target.value})}/></label></div>
-     <label>Included active locations<select multiple value={periodForm.locationIds} onChange={e=>setPeriodForm({...periodForm,locationIds:Array.from(e.target.selectedOptions,o=>o.value)})}>{locations.filter(x=>x.status==="active").map(x=><option key={x._id} value={x._id}>{x.name} · {x.code}</option>)}</select></label>
+     <label>Included active locations<select multiple value={periodForm.locationIds} onChange={e=>setPeriodForm({...periodForm,locationIds:Array.from(e.target.selectedOptions,o=>o.value)})}>{agreementLocations.map(x=><option key={x._id} value={x._id}>{x.name} · {x.code}</option>)}</select></label>
      <button disabled={busy||!schedules.length}>Calculate & create draft period</button>
     </form>
     <div className="record-list">{periods.map(p=><div className="record" key={p._id}><div><strong>{new Date(p.periodStart).toLocaleDateString()} – {new Date(p.periodEnd).toLocaleDateString()}</strong><small>Gross {money(p.grossSalesMinor,p.currency)} · Net {money(p.netSalesMinor,p.currency)} · Royalty {money(p.royaltyMinor,p.currency)} · Schedule v{p.scheduleVersion}</small><span className={"status "+p.status}>{p.status}</span></div><div className="status-actions">{p.status==="draft"&&<button className="mini-button" onClick={()=>updatePeriod(p._id,"submitted")}>Submit</button>}{p.status==="submitted"&&<><button className="mini-button" onClick={()=>updatePeriod(p._id,"approved")}>Approve</button><button className="mini-button secondary" onClick={()=>updatePeriod(p._id,"disputed")}>Dispute</button></>}{p.status==="approved"&&<button className="mini-button" onClick={()=>updatePeriod(p._id,"paid")}>Reconcile paid</button>}</div></div>)}</div></>}
