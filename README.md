@@ -1,3 +1,8 @@
+## M3 commercial operations
+- Franchise agreement metadata and versioned royalty schedules.
+- Validated financial periods with deterministic royalty calculation and reviewer lifecycle.
+- Location workforce shifts and inventory catalogue/stock movement primitives.
+
 # FranchiseIQ
 
 **Enterprise Franchise Operations & Performance Intelligence Platform**
