@@ -12,7 +12,7 @@ const money=(minor:number,currency:string)=>new Intl.NumberFormat(undefined,{sty
 export default function CommercialWorkspace({token,franchisees,locations}:{token:string;franchisees:Franchisee[];locations:Location[]}){
  const [agreements,setAgreements]=useState<Agreement[]>([]),[selectedAgreement,setSelectedAgreement]=useState("");
  const [schedules,setSchedules]=useState<Schedule[]>([]),[periods,setPeriods]=useState<Period[]>([]);
- const [selectedFranchisee,setSelectedFranchisee]=useState(""),[selectedLocation,setSelectedLocation]=useState("");
+ const [selectedLocation,setSelectedLocation]=useState("");
  const [shifts,setShifts]=useState<Shift[]>([]),[items,setItems]=useState<Item[]>([]);
  const [error,setError]=useState(""),[busy,setBusy]=useState(false);
  const [agreementForm,setAgreementForm]=useState({franchiseeId:"",reference:"",title:"",startsAt:"",endsAt:"",renewalNoticeDays:"90",currency:"INR",documentReference:""});
