@@ -38,7 +38,6 @@ export default function CommercialWorkspace({token,franchisees,locations}:{token
  const members=async()=>api<{data:Array<{_id:string;name:string;email:string}>}>("/members",token).catch(()=>({data:[]}));
  const [team,setTeam]=useState<Array<{_id:string;name:string;email:string}>>([]);
  useEffect(()=>{members().then(x=>setTeam(x.data));},[token]);
- const activeLocations=locations.filter(x=>x.status==="active"&&(!selectedFranchisee||String(typeof x.franchiseeId==="object"?(x.franchiseeId as { _id?:string })._id:x.franchiseeId)===selectedFranchisee));
  const activePartners=franchisees.filter(x=>["onboarding","active"].includes(x.status));
  return <section className="commercial-workspace" id="commercial">
   <div className="commercial-title"><div><p className="eyebrow">03 / COMMERCIAL OPERATIONS</p><h2>Agreements, royalties & field resources</h2><p className="muted">Track contract terms, versioned royalty rules, financial submissions, staffing and stock.</p></div></div>
