@@ -1,3 +1,8 @@
+## M3 commercial operations
+- Franchise agreement metadata and versioned royalty schedules.
+- Validated financial periods with deterministic royalty calculation and reviewer lifecycle.
+- Location workforce shifts and inventory catalogue/stock movement primitives.
+
 # FranchiseIQ
 
 **Enterprise Franchise Operations & Performance Intelligence Platform**
@@ -9,7 +14,7 @@ FranchiseIQ is designed for franchise headquarters, regional managers and franch
 - MongoDB/Mongoose lifecycle, validated environment, security baseline, Docker, CI and documentation.
 - Responsive dashboard shell with illustrative sample data.
 
-## M2 identity and franchise network delivered in this branch
+## M2 identity and franchise network delivered\n- Organization registration/login, tenant-scoped membership, franchisee and location registry.\n\n## M3 commercial operations\n- Franchise agreement metadata, effective-dated royalty schedules, financial-period submissions and reconciliation.\n- Workforce shift planning and location inventory/stock movement primitives.
 - npm workspaces monorepo with React 19 + TypeScript + Vite and Express + TypeScript.
 - MongoDB/Mongoose connection lifecycle and Zod-validated environment configuration.
 - Helmet, restricted CORS, JSON payload limits, centralized errors and versioned API health endpoint.
