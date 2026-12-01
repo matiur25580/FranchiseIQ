@@ -1,0 +1,8 @@
+# Product roadmap
+
+- **M1 — Enterprise foundation:** MERN TypeScript monorepo, configuration, database lifecycle, security baseline, CI, containers, docs and dashboard shell.
+- **M2 — Identity and franchise network registry:** organization tenancy, membership/RBAC, franchisee records, locations, regions, onboarding lifecycle and audit trail.
+- **M3 — Commercial operations:** agreement metadata, royalty schedules, validated financial periods, workforce and inventory primitives.
+- **M4 — Assurance and intelligence:** compliance inspections, corrective action workflow, evidence references, regional KPI reporting and explainable analytics.
+
+Integrations, payment movement, payroll, regulated financial reporting and production deployment require separately scoped reviews and credentials.
