@@ -25,7 +25,7 @@
 | GET/POST | `/agreements/:id/royalty-schedules` | Read/add schedule versions |
 | GET/POST | `/franchisees/:id/financial-periods` | Read/create royalty periods |
 | PATCH | `/financial-periods/:id/status` | Submit, approve, dispute or reconcile |
-| GET/POST | `/locations/:id/shifts` | Read/schedule workforce shifts |
+| GET | `/workforce-members` | List active tenant members for shift assignment |\n| GET/POST | `/locations/:id/shifts` | Read/schedule workforce shifts |
 | PATCH | `/workforce-shifts/:id/status` | Confirm, complete or cancel a shift |
 | GET/POST | `/locations/:id/inventory` | Read/create inventory items |
 | POST | `/inventory/:id/movements` | Record a stock adjustment |
