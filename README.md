@@ -45,3 +45,12 @@ Client: http://localhost:5174 · API: http://localhost:4100/api/v1 · Health: ht
 The M1 dashboard is a static UI foundation populated with illustrative data. It does not yet authenticate users, store franchise records, calculate royalties, manage agreements, or provide operational/compliance workflows. Those capabilities are staged in the roadmap. No external integration, payment processing, or deployment is included.
 
 See docs/architecture.md, docs/security.md, and docs/roadmap.md.
+
+
+## M5 performance intelligence
+- Immutable location KPI snapshots and deterministic, versioned scorecards for margin, labor efficiency, waste efficiency and customer satisfaction.
+- Period-based location scorecards with regional filters and transparent metric definitions.
+
+## M6 franchisee support operations
+- Tenant-scoped support cases linked to franchisees and locations, severity-based SLA targets, member assignment and lifecycle management.
+- Append-only case messages/activity and open, overdue, critical and resolved support summaries.

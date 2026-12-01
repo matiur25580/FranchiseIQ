@@ -6,3 +6,6 @@
 - **M4 — Assurance and intelligence:** delivered versioned compliance inspections, corrective action workflow, evidence references, regional KPI reporting and explainable analytics.
 
 Integrations, payment movement, payroll, regulated financial reporting and production deployment require separately scoped reviews and credentials.
+
+- **M5 — Location performance intelligence:** immutable tenant-scoped KPI snapshots, deterministic versioned scorecards, margin/labor/waste/satisfaction components and regional filtering.
+- **M6 — Franchisee support operations:** priority-based SLA tracking, case assignment, lifecycle controls, append-only case messages/events and overdue/critical support summaries.

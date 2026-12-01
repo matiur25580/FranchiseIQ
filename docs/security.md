@@ -21,3 +21,13 @@ Implement authenticated identity, server-derived tenant context, RBAC, rate limi
 - Evidence references are opaque metadata constrained to supported reference schemes. No upload, parsing, download or document-serving endpoint is implemented.
 - Corrective actions are tenant-scoped, assigned only to active organization members, and require evidence before submission for reviewer verification. Only owner/admin/regional manager roles may verify, request rework or close actions.
 - Regional intelligence aggregates only authenticated-tenant records. Sales and royalty values remain grouped by currency; no exchange-rate conversion or external financial reporting is claimed.
+
+## M5 performance data
+- KPI snapshots are tenant/location scoped and only active locations can submit records.
+- Unique location/reporting-window indexes prevent duplicate snapshots; model version and score breakdown are stored with each record.
+- Currency is retained as supplied; no FX conversion or external source ingestion is implied.
+
+## M6 franchisee support
+- Cases validate franchisee and optional location ownership inside the authenticated tenant.
+- Assignment is restricted to active organization members; case status changes are role/assignee gated and audited.
+- Messages and case events are append-only at the API layer. SLA due dates derive deterministically from priority; no email/SMS delivery or external ticketing is included.
