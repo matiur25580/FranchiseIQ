@@ -23,3 +23,37 @@
 .commercial-workspace .mini-button.secondary{border-color:#75545a;color:#e5b7bd;background:#38272b}
 @media(max-width:1000px){.commercial-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.commercial-workspace .entry-form{grid-template-columns:1fr}.commercial-workspace .entry-form label{grid-column:1/-1}.commercial-row{grid-template-columns:1fr}.commercial-workspace .record{align-items:flex-start;flex-direction:column}.commercial-workspace .status-actions{justify-content:flex-start}}
+
+
+.assurance-workspace{margin-top:24px;display:grid;gap:14px}
+.assurance-heading{padding:12px 0}
+.assurance-heading h2{font-size:23px;letter-spacing:-.04em;margin:7px 0}
+.assurance-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.assurance-kpis article{padding:16px;border:1px solid #344a40;border-radius:9px;background:#172622}
+.assurance-kpis small,.assurance-kpis span{display:block;color:#92a69b;font:9px "DM Mono",monospace;letter-spacing:.08em}
+.assurance-kpis strong{display:block;font-size:24px;margin:9px 0 5px;color:#d2e9ae}
+.assurance-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.assurance-grid .panel,.assurance-workspace>.panel{min-width:0}
+.assurance-workspace .entry-form{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0;padding:14px;border:1px solid #2b4037;border-radius:8px;background:#14221f}
+.assurance-workspace .entry-form label{display:grid;gap:6px;min-width:0;color:#c0cdc4;font-size:10px;font-weight:700}
+.assurance-workspace .entry-form .wide,.assurance-workspace .entry-form>button{grid-column:1/-1}
+.assurance-workspace .entry-form input,.assurance-workspace .entry-form select,.assurance-workspace .entry-form textarea{width:100%;min-width:0;padding:10px;background:#101a18;border:1px solid #3b5147;border-radius:6px;color:#edf2eb;font-size:11px}
+.assurance-workspace .entry-form textarea{resize:vertical;min-height:150px;font-family:"DM Mono",monospace;font-size:10px}
+.assurance-workspace .entry-form>button{border:0;border-radius:6px;padding:10px 14px;background:#c4df9c;color:#1b2b20;font-size:10px;font-weight:800;cursor:pointer}
+.assurance-workspace .record-list{max-height:340px;overflow:auto}
+.assurance-workspace .record{gap:10px;align-items:flex-start}
+.assurance-workspace .record>div:first-child{min-width:0}
+.inspection-question{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px;align-items:center;padding:12px;border-bottom:1px solid #2b4037}
+.inspection-question strong,.inspection-question small{display:block}
+.inspection-question strong{font-size:11px}
+.inspection-question small{margin-top:6px;color:#92a69b;font-size:9px;line-height:1.5}
+.assurance-workspace .table-wrap{overflow-x:auto}
+.assurance-workspace table{min-width:720px}
+.assurance-workspace td select{max-width:140px;padding:6px;background:#101a18;border:1px solid #3b5147;border-radius:5px;color:#edf2eb;font-size:10px}
+.assurance-workspace td small{display:block;max-width:260px;color:#92a69b;font-size:9px;line-height:1.5;margin-top:4px}
+.assurance-workspace .status-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.assurance-workspace .mini-button{border:1px solid #566d5a;border-radius:5px;background:#263b30;color:#d9edc2;padding:6px 8px;font-size:9px;cursor:pointer}
+.assurance-workspace .mini-button.secondary{border-color:#75545a;color:#e5b7bd;background:#38272b}
+.inspection-form-panel{margin-top:0}
+@media(max-width:1050px){.assurance-grid{grid-template-columns:1fr}.inspection-question{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.assurance-kpis{grid-template-columns:1fr 1fr}.assurance-workspace .entry-form{grid-template-columns:1fr}.assurance-workspace .entry-form label,.assurance-workspace .entry-form>button{grid-column:1/-1}.inspection-question{grid-template-columns:1fr}.assurance-workspace .record{flex-direction:column}}
