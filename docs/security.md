@@ -31,3 +31,16 @@ Implement authenticated identity, server-derived tenant context, RBAC, rate limi
 - Cases validate franchisee and optional location ownership inside the authenticated tenant.
 - Assignment is restricted to active organization members; case status changes are role/assignee gated and audited.
 - Messages and case events are append-only at the API layer. SLA due dates derive deterministically from priority; no email/SMS delivery or external ticketing is included.
+
+
+## M7 supplier and procurement controls
+- Supplier, purchase order, location and inventory item references are scoped to the authenticated organization; location inventory is validated against the selected tenant location.
+- Supplier codes, purchase-order codes and receipt codes have organization-scoped unique indexes.
+- Purchase-order state changes are allow-listed and approval is restricted to owner/admin/regional-manager roles.
+- Supplier deactivation is blocked while non-terminal purchase orders remain. All supplier/order/receipt mutations emit organization-scoped audit events.
+
+## M8 receiving and stock integrity
+- Receipts are accepted only for approved or partially received orders and cannot exceed the outstanding quantity on any order line.
+- Receipts update only inventory items at the purchase-order location and create stock movement records with the receipt reference.
+- Replenishment reads only tenant inventory and approved/partially received purchase orders; it is a deterministic advisory and does not automatically place orders.
+- The current receipt workflow performs multiple database writes without a MongoDB transaction; production use should deploy a transaction-capable replica set and harden receipt processing for atomic rollback/idempotency before relying on it for financial or regulated stock controls.
