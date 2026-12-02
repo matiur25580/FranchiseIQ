@@ -44,3 +44,15 @@ Implement authenticated identity, server-derived tenant context, RBAC, rate limi
 - Receipts update only inventory items at the purchase-order location and create stock movement records with the receipt reference.
 - Replenishment reads only tenant inventory and approved/partially received purchase orders; it is a deterministic advisory and does not automatically place orders.
 - The current receipt workflow performs multiple database writes without a MongoDB transaction; production use should deploy a transaction-capable replica set and harden receipt processing for atomic rollback/idempotency before relying on it for financial or regulated stock controls.
+
+
+## M9 workforce attendance
+- Attendance and shift records are tenant-scoped; the API derives organization membership from the authenticated user and validates shift ownership.
+- A unique organization/shift index prevents duplicate attendance submissions. Attendance is limited to confirmed/completed shifts and actual intervals are bounded by a 12-hour tolerance around the scheduled shift.
+- Submitted attendance requires an independent owner/admin/regional-manager review; disputed records retain review history when corrected and resubmitted. Mutations emit audit events.
+- This is manager-entered operational data, not biometric or geolocation verification.
+
+## M10 labor intelligence
+- Reporting queries are tenant-scoped and bounded to a 93-day window. Scheduled intervals are clipped to the requested period.
+- Only approved attendance contributes actual hours, lateness and no-show measures. Pending and disputed records are separately disclosed.
+- Reports are operational estimates and do not calculate wages, overtime pay, payroll liabilities or statutory compliance.

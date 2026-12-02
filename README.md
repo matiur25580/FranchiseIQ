@@ -67,3 +67,14 @@ See docs/architecture.md, docs/security.md, and docs/roadmap.md.
 - Accepted quantities update the existing location inventory balance and append inventory movement records.
 - Replenishment recommendations subtract outstanding approved purchase-order quantities from the reorder gap; recommendations never create orders automatically.
 - No supplier portal, EDI, external purchasing, payment, invoice matching, delivery tracking, or automated reordering is claimed.
+
+
+## M9 — Workforce attendance governance
+- Attendance records linked to confirmed/completed shifts, with present, late, partial and no-show outcomes, actual work intervals and break deductions.
+- Submitted → approved/disputed review lifecycle, independent review, correction and resubmission of disputed records, plus audit events.
+- One attendance record per tenant shift; organization and shift/member/location scope are derived and validated server-side.
+
+## M10 — Labor utilization intelligence
+- Date-window reporting for scheduled hours, approved actual hours, hour variance, attendance rate, late arrivals, no-shows and review completion.
+- Location-level breakdown and pending/disputed review disclosure; only approved records contribute actual-hour measures.
+- Operational planning analytics only: no payroll, wage calculation, biometric attendance, geofencing or legal time-clock certification.
