@@ -54,3 +54,16 @@ See docs/architecture.md, docs/security.md, and docs/roadmap.md.
 ## M6 franchisee support operations
 - Tenant-scoped support cases linked to franchisees and locations, severity-based SLA targets, member assignment and lifecycle management.
 - Append-only case messages/activity and open, overdue, critical and resolved support summaries.
+
+
+## M7 — Supplier and procurement operations
+- Tenant-scoped supplier directory with unique supplier codes, contacts, lead-time metadata and active/inactive lifecycle.
+- Location-bound purchase orders referencing active supplier and existing tenant inventory items; line-level quantities, minor-unit costs, currency and deterministic totals.
+- Guarded draft → submitted → approved → partially received → received lifecycle, with cancellation where permitted and reviewer approval.
+- Supplier deactivation is blocked while submitted, approved or partially received orders remain open.
+
+## M8 — Goods receipt and replenishment intelligence
+- Partial goods receipts tied to approved purchase orders; receipt codes are unique within the organization.
+- Accepted quantities update the existing location inventory balance and append inventory movement records.
+- Replenishment recommendations subtract outstanding approved purchase-order quantities from the reorder gap; recommendations never create orders automatically.
+- No supplier portal, EDI, external purchasing, payment, invoice matching, delivery tracking, or automated reordering is claimed.

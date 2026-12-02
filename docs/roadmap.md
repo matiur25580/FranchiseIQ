@@ -9,3 +9,7 @@ Integrations, payment movement, payroll, regulated financial reporting and produ
 
 - **M5 — Location performance intelligence:** immutable tenant-scoped KPI snapshots, deterministic versioned scorecards, margin/labor/waste/satisfaction components and regional filtering.
 - **M6 — Franchisee support operations:** priority-based SLA tracking, case assignment, lifecycle controls, append-only case messages/events and overdue/critical support summaries.
+
+
+- **M7 — Supplier and procurement operations:** tenant-scoped supplier directory, location-specific purchase orders, approval lifecycle, item/quantity/cost validation and audit events.
+- **M8 — Goods receipt and replenishment intelligence:** partial receipts, inventory movement integration, receipt history, outstanding-order-aware reorder recommendations and explainable thresholds.

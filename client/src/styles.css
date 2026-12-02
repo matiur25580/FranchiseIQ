@@ -57,3 +57,19 @@
 .inspection-form-panel{margin-top:0}
 @media(max-width:1050px){.assurance-grid{grid-template-columns:1fr}.inspection-question{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.assurance-kpis{grid-template-columns:1fr 1fr}.assurance-workspace .entry-form{grid-template-columns:1fr}.assurance-workspace .entry-form label,.assurance-workspace .entry-form>button{grid-column:1/-1}.inspection-question{grid-template-columns:1fr}.assurance-workspace .record{flex-direction:column}}
+
+.procurement-workspace{margin-top:24px;display:grid;gap:14px}
+.procurement-workspace .commercial-title h2{font-size:23px;letter-spacing:-.04em;margin:7px 0}
+.procurement-workspace .entry-form{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0;padding:14px;border:1px solid #2b4037;border-radius:8px;background:#14221f}
+.procurement-workspace .entry-form label{display:grid;gap:6px;min-width:0;color:#c0cdc4;font-size:10px;font-weight:700}
+.procurement-workspace .entry-form .wide,.procurement-workspace .entry-form>button{grid-column:1/-1}
+.procurement-workspace .entry-form input,.procurement-workspace .entry-form select{width:100%;min-width:0;padding:10px;background:#101a18;border:1px solid #3b5147;border-radius:6px;color:#edf2eb;font-size:11px}
+.procurement-workspace .entry-form>button{border:0;border-radius:6px;padding:10px 14px;background:#c4df9c;color:#1b2b20;font-size:10px;font-weight:800;cursor:pointer}
+.procurement-workspace .record-list{max-height:360px;overflow:auto}
+.procurement-workspace .record{gap:10px;align-items:flex-start}
+.procurement-workspace .record>div:first-child{min-width:0}
+.procurement-workspace .status-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.procurement-workspace .mini-button{border:1px solid #566d5a;border-radius:5px;background:#263b30;color:#d9edc2;padding:6px 8px;font-size:9px;cursor:pointer}
+.procurement-workspace .mini-button.secondary{border-color:#75545a;color:#e5b7bd;background:#38272b}
+@media(max-width:1000px){.procurement-workspace .commercial-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.procurement-workspace .entry-form{grid-template-columns:1fr}.procurement-workspace .entry-form label,.procurement-workspace .entry-form>button{grid-column:1/-1}.procurement-workspace .record{align-items:flex-start;flex-direction:column}.procurement-workspace .status-actions{justify-content:flex-start}}
