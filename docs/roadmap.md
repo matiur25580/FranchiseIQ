@@ -13,3 +13,7 @@ Integrations, payment movement, payroll, regulated financial reporting and produ
 
 - **M7 — Supplier and procurement operations:** tenant-scoped supplier directory, location-specific purchase orders, approval lifecycle, item/quantity/cost validation and audit events.
 - **M8 — Goods receipt and replenishment intelligence:** partial receipts, inventory movement integration, receipt history, outstanding-order-aware reorder recommendations and explainable thresholds.
+
+
+- **M9 — Workforce attendance governance:** shift-linked attendance capture, actual work intervals, break deductions, no-show/late/partial exceptions, independent approval/dispute and append-only review history.
+- **M10 — Labor utilization intelligence:** scheduled-versus-approved actual hours, attendance/no-show/late measures, location-level reporting and review-completion visibility.
