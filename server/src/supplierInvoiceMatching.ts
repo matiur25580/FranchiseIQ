@@ -6,7 +6,7 @@ export function calculateInvoiceMatch(invoice: InvoiceMatchLine[], order: OrderM
   const explanations = invoice.map((line) => {
     const source = orderByItem.get(line.itemId), receivedQuantity = received.get(line.itemId) ?? 0;
     if (!source) return { itemId: line.itemId, outcome: "blocked" as const, reason: "Item is not present on the purchase order", quantityVariance: line.quantity, unitPriceVarianceMinor: 0, subtotalVarianceMinor: 0 };
-    const quantityVariance = line.quantity - source.quantity;
+    const quantityVariance = line.quantity - receivedQuantity;
     const unitPriceVarianceMinor = line.unitCostMinor - source.unitCostMinor;
     const subtotalVarianceMinor = line.quantity * line.unitCostMinor - line.quantity * source.unitCostMinor;
     const unreceived = line.quantity - receivedQuantity;
