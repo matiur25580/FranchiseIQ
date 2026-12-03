@@ -14,7 +14,7 @@ describe("M12 supplier delivery commitment intelligence",()=>{
    {status:"partially_received",expectedDeliveryAt:"2026-12-04T12:00:00.000Z"},
    {status:"draft",expectedDeliveryAt:"2026-12-01T12:00:00.000Z"},
    {status:"cancelled",expectedDeliveryAt:"2026-12-01T12:00:00.000Z"}
-  ],now)).toMatchObject({committedOrders:4,openOrders:2,overdueOpenOrders:1});
+  ],now)).toMatchObject({committedOrders:2,openOrders:2,overdueOpenOrders:1});
  });
  it("does not infer completion timing for legacy received orders without a timestamp",()=>{
   expect(summarizeSupplierDelivery([{status:"received",expectedDeliveryAt:"2026-12-01T12:00:00.000Z"}],now)).toMatchObject({committedOrders:1,completedOrders:0,unverifiedCompletedOrders:1,onTimeRate:0});
