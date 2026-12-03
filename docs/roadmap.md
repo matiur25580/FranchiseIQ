@@ -19,3 +19,4 @@ Integrations, payment movement, payroll, regulated financial reporting and produ
 - **M10 — Labor utilization intelligence:** scheduled-versus-approved actual hours, attendance/no-show/late measures, location-level reporting and review-completion visibility.
 
 - **M11 — Supplier performance intelligence:** tenant-scoped, read-only supplier scorecards derived from submitted/approved/received purchase-order quantities and goods receipts, with explainable fulfillment and completion rates. No on-time, quality or certification claims.
+- **M12 — Supplier delivery commitment intelligence:** capture expected delivery timestamps on purchase orders, record final receipt completion, and report explainable on-time/late/overdue measures from tenant-scoped operational records. No carrier tracking or supplier quality inference.
