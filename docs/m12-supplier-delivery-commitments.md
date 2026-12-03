@@ -8,7 +8,7 @@ Capture a supplier delivery deadline on each new purchase order and compare it w
 - The order records `fullyReceivedAt` only when every order line has been fully received.
 - Partial receipts do not count as completed deliveries.
 - Historical received orders without a recorded completion timestamp are identified separately and excluded from the on-time denominator.
-- Draft and cancelled orders are excluded from supplier commitment measures.
+- Draft, submitted and cancelled orders are excluded; only approved, partially received and fully received orders count as supplier commitments.
 
 ## API
 | Method | Endpoint | Purpose |
