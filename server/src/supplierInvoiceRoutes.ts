@@ -47,7 +47,7 @@ router.use(asyncRoute(async (req, res, next) => {
 }));
 const canConfigure = (role: string) => ["owner", "admin"].includes(role);
 const financeRoles = ["owner", "admin", "finance_manager"];
-const lineSchema = z.object({ itemId: z.string().regex(/^[a-f\d]{24}$/i), quantity: z.number().int().min(1).max(1000000), unitCostMinor: z.number().int().min(0).max(100000000000) });
+const lineSchema = z.object({ itemId: z.string().regex(/^[a-f\d]{24}$/i), quantity: z.number().int().min(1).max(1000000), unitCostMinor: z.number().int().min(0).max(10000000) });
 router.get("/supplier-invoices/rules", asyncRoute(async (req, res) => {
  const rule = await Rule.findOne({ organizationId: req.session!.organizationId }).sort({ version: -1 }).lean();
  res.json({ data: rule ?? { version: 1, amountToleranceMinor: 0, quantityTolerance: 0, defaults: true } });
@@ -80,6 +80,7 @@ router.post("/supplier-invoices", asyncRoute(async (req, res) => {
  const parsed = z.object({ supplierId: z.string().regex(/^[a-f\d]{24}$/i), purchaseOrderId: z.string().regex(/^[a-f\d]{24}$/i), receiptIds: z.array(z.string().regex(/^[a-f\d]{24}$/i)).min(1).max(50), supplierInvoiceNumber: z.string().trim().min(2).max(64).regex(/^[A-Za-z0-9_./-]+$/), invoiceDate: z.string().datetime(), currency: z.string().trim().length(3).regex(/^[A-Za-z]{3}$/), lines: z.array(lineSchema).min(1).max(100), taxMinor: z.number().int().min(0).max(100000000000).default(0), feeMinor: z.number().int().min(0).max(100000000000).default(0) }).safeParse(req.body);
  if (!parsed.success) return fail(res, 400, "VALIDATION_ERROR", "Invoice fields and line items are invalid");
  const org = req.session!.organizationId, data = parsed.data;
+ if (new Set(data.lines.map((line) => line.itemId)).size !== data.lines.length) return fail(res, 400, "DUPLICATE_INVOICE_LINES", "Each purchase order item must appear once on an invoice");
  const [supplier, order, receipts, rule] = await Promise.all([
   Supplier.findOne({ _id: data.supplierId, organizationId: org, status: "active" }),
   PurchaseOrder.findOne({ _id: data.purchaseOrderId, organizationId: org, status: { $in: ["approved", "partially_received", "received"] } }),
