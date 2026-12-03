@@ -68,6 +68,14 @@ router.get("/supplier-invoices", asyncRoute(async (req, res) => {
  const [data, total] = await Promise.all([Invoice.find(filter).sort({ createdAt: -1, _id: -1 }).skip((page - 1) * pageSize).limit(pageSize).populate("supplierId", "supplierCode name").populate("purchaseOrderId", "orderCode currency status").lean(), Invoice.countDocuments(filter)]);
  res.json({ data, pagination: { page, pageSize, total, pages: Math.ceil(total / pageSize) } });
 }));
+router.get("/supplier-invoices/receipts", asyncRoute(async (req, res) => {
+ const purchaseOrderId = typeof req.query.purchaseOrderId === "string" ? req.query.purchaseOrderId : "";
+ if (!Types.ObjectId.isValid(purchaseOrderId)) return fail(res, 400, "INVALID_PURCHASE_ORDER_ID", "A valid purchase order id is required");
+ const order = await PurchaseOrder.findOne({ _id: purchaseOrderId, organizationId: req.session!.organizationId }).select("_id");
+ if (!order) return fail(res, 404, "PURCHASE_ORDER_NOT_FOUND", "Purchase order not found");
+ const data = await GoodsReceipt.find({ organizationId: req.session!.organizationId, purchaseOrderId: order._id }).sort({ receivedAt: -1 }).limit(100).lean();
+ res.json({ data });
+}));
 router.post("/supplier-invoices", asyncRoute(async (req, res) => {
  const parsed = z.object({ supplierId: z.string().regex(/^[a-f\d]{24}$/i), purchaseOrderId: z.string().regex(/^[a-f\d]{24}$/i), receiptIds: z.array(z.string().regex(/^[a-f\d]{24}$/i)).min(1).max(50), supplierInvoiceNumber: z.string().trim().min(2).max(64).regex(/^[A-Za-z0-9_./-]+$/), invoiceDate: z.string().datetime(), currency: z.string().trim().length(3).regex(/^[A-Za-z]{3}$/), lines: z.array(lineSchema).min(1).max(100), taxMinor: z.number().int().min(0).max(100000000000).default(0), feeMinor: z.number().int().min(0).max(100000000000).default(0) }).safeParse(req.body);
  if (!parsed.success) return fail(res, 400, "VALIDATION_ERROR", "Invoice fields and line items are invalid");
