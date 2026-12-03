@@ -17,3 +17,5 @@ Integrations, payment movement, payroll, regulated financial reporting and produ
 
 - **M9 — Workforce attendance governance:** shift-linked attendance capture, actual work intervals, break deductions, no-show/late/partial exceptions, independent approval/dispute and append-only review history.
 - **M10 — Labor utilization intelligence:** scheduled-versus-approved actual hours, attendance/no-show/late measures, location-level reporting and review-completion visibility.
+
+- **M11 — Supplier performance intelligence:** tenant-scoped, read-only supplier scorecards derived from submitted/approved/received purchase-order quantities and goods receipts, with explainable fulfillment and completion rates. No on-time, quality or certification claims.
