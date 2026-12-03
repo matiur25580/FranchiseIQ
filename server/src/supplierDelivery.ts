@@ -1,6 +1,6 @@
 export type SupplierDeliveryOrder={status:"draft"|"submitted"|"approved"|"partially_received"|"received"|"cancelled";expectedDeliveryAt?:Date|string|null;fullyReceivedAt?:Date|string|null};
 export function summarizeSupplierDelivery(orders:SupplierDeliveryOrder[],now:Date=new Date()){
- const committed=orders.filter(order=>order.expectedDeliveryAt!=null);
+ const committed=orders.filter(order=>order.expectedDeliveryAt!=null&&order.status!=="draft"&&order.status!=="cancelled");
  const completed=committed.filter(order=>order.status==="received"&&order.fullyReceivedAt!=null);
  const open=committed.filter(order=>order.status!=="received"&&order.status!=="cancelled");
  const overdueOpen=open.filter(order=>new Date(order.expectedDeliveryAt as Date|string).getTime()<now.getTime());
