@@ -56,7 +56,9 @@ router.put("/supplier-invoices/rules", asyncRoute(async (req, res) => {
  if (!canConfigure(req.session!.role)) return fail(res, 403, "FORBIDDEN", "Only organization owners or admins can configure matching tolerances");
  const parsed = z.object({ amountToleranceMinor: z.number().int().min(0).max(10000000), quantityTolerance: z.number().int().min(0).max(1000) }).safeParse(req.body);
  if (!parsed.success || !validTolerance(parsed.data.amountToleranceMinor, parsed.data.quantityTolerance)) return fail(res, 400, "VALIDATION_ERROR", "Matching tolerances are invalid");
- const org = req.session!.organizationId, latest = await Rule.findOne({ organizationId: org }).sort({ version: -1 }).lean(), version = (latest?.version ?? 0) + 1;
+ const org = req.session!.organizationId;
+ const latest = await Rule.findOne({ organizationId: org }).sort({ version: -1 }).lean().exec() as { version?: number } | null;
+ const version = (latest?.version ?? 0) + 1;
  const rule = await Rule.create({ organizationId: org, version, ...parsed.data, createdBy: req.session!.userId });
  await Audit.create({ organizationId: org, actorId: req.session!.userId, action: "supplier_invoice.matching_rules_versioned", resourceType: "supplier_invoice_matching_rule", resourceId: rule._id, details: { version, ...parsed.data } });
  res.status(201).json({ data: rule });
