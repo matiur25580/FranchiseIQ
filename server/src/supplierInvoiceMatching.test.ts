@@ -12,7 +12,7 @@ describe("supplier invoice matching", () => {
   });
   it("routes material price variance for finance review", () => {
     const result = calculateInvoiceMatch([{ itemId: "item-a", quantity: 8, unitCostMinor: 125 }], order, new Map([["item-a", 8]]), { amountToleranceMinor: 5, quantityTolerance: 0 });
-    expect(result.status).toBe("variance_review"); expect(result.explanations[0].unitPriceVarianceMinor).toBe(25);
+    expect(result.status).toBe("variance_review"); expect(result.explanations[0]?.unitPriceVarianceMinor).toBe(25);
   });
   it("validates tolerance bounds", () => { expect(validTolerance(0, 0)).toBe(true); expect(validTolerance(-1, 0)).toBe(false); expect(validTolerance(1.2, 0)).toBe(false); });
 });
