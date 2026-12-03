@@ -93,7 +93,7 @@ router.post("/supplier-invoices", asyncRoute(async (req, res) => {
  if (receipts.length !== data.receiptIds.length || receipts.some((receipt: any) => String(receipt.purchaseOrderId) !== String(order._id) || String(receipt.locationId) !== String(order.locationId))) return fail(res, 409, "RECEIPT_MISMATCH", "Every receipt must belong to the selected purchase order and location");
  const received = new Map<string, number>();
  for (const receipt of receipts as any[]) for (const line of receipt.lines) received.set(String(line.itemId), (received.get(String(line.itemId)) ?? 0) + line.quantity);
- const activeRule = rule ?? { version: 1, amountToleranceMinor: 0, quantityTolerance: 0 };
+ const activeRule: { version: number; amountToleranceMinor: number; quantityTolerance: number } = rule ? { version: (rule as any).version, amountToleranceMinor: (rule as any).amountToleranceMinor, quantityTolerance: (rule as any).quantityTolerance } : { version: 1, amountToleranceMinor: 0, quantityTolerance: 0 };
  const invoiceLines = data.lines.map((line) => ({ ...line, itemId: line.itemId }));
  const orderLines = order.lines.map((line: any) => ({ itemId: String(line.itemId), quantity: line.quantity, unitCostMinor: line.unitCostMinor, receivedQuantity: received.get(String(line.itemId)) ?? 0 }));
  const match = calculateInvoiceMatch(invoiceLines, orderLines, received, activeRule);
