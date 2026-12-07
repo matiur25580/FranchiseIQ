@@ -9,7 +9,6 @@ export function calculateInvoiceMatch(invoice: InvoiceMatchLine[], order: OrderM
     const quantityVariance = line.quantity - receivedQuantity;
     const unitPriceVarianceMinor = line.unitCostMinor - source.unitCostMinor;
     const subtotalVarianceMinor = line.quantity * line.unitCostMinor - line.quantity * source.unitCostMinor;
-    const unreceived = line.quantity - receivedQuantity;
     const blocked = line.quantity > receivedQuantity || line.quantity > source.quantity || line.quantity < 1;
     const variance = Math.abs(unitPriceVarianceMinor) > tolerance.amountToleranceMinor || Math.abs(quantityVariance) > tolerance.quantityTolerance;
     return { itemId: line.itemId, outcome: blocked ? "blocked" as const : variance ? "variance_review" as const : "matched" as const, reason: blocked ? `Invoice quantity exceeds recorded receipts or ordered quantity (received ${receivedQuantity})` : variance ? "Quantity or unit-price variance exceeds the active tolerance" : "Quantity and unit price are within the active tolerance", quantityVariance, unitPriceVarianceMinor, subtotalVarianceMinor };
