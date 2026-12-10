@@ -43,7 +43,8 @@ Implement authenticated identity, server-derived tenant context, RBAC, rate limi
 - Receipts are accepted only for approved or partially received orders and cannot exceed the outstanding quantity on any order line.
 - Receipts update only inventory items at the purchase-order location and create stock movement records with the receipt reference.
 - Replenishment reads only tenant inventory and approved/partially received purchase orders; it is a deterministic advisory and does not automatically place orders.
-- The current receipt workflow performs multiple database writes without a MongoDB transaction; production use should deploy a transaction-capable replica set and harden receipt processing for atomic rollback/idempotency before relying on it for financial or regulated stock controls.
+- Goods receipt creation runs in a MongoDB transaction: the receipt, inventory increments, append-only stock movements, purchase-order received quantities/status and audit event commit or roll back together. Concurrent receipt attempts are re-evaluated after transaction write conflicts; organization-scoped unique receipt codes reject duplicate submissions.
+- MongoDB transactions require a replica set or sharded cluster. The local Docker Compose MongoDB runs as a single-node replica set; production MongoDB deployments must provide transaction-capable replica-set topology. Standalone MongoDB is not supported for receipt processing.
 
 
 ## M9 workforce attendance
