@@ -30,7 +30,7 @@ FranchiseIQ is designed for franchise headquarters, regional managers and franch
 Requirements: Node.js 22+, npm, and MongoDB 7+.
 
 1. Copy .env.example to .env.
-2. Start MongoDB locally or run docker compose up -d mongo.
+2. Start MongoDB as a transaction-capable replica set (the provided Docker Compose service configures a single-node replica set) with docker compose up -d mongo.
 3. Run npm install.
 4. Run npm run dev.
 
@@ -118,3 +118,7 @@ The following 12 vertically arranged panels are **illustrative mockups** using f
 
 ## Roadmap and production readiness
 The milestone sections above remain the source of truth for delivered capabilities. Future candidates include secure supplier portals, accounting/POS/HRIS integrations, notification delivery, controlled evidence storage, advanced regional benchmarking, observability and disaster-recovery exercises. These are not claimed as implemented.
+
+
+### Goods-receipt transaction requirement
+Goods receipts atomically persist the receipt, stock increments, inventory movement records, purchase-order progress and audit event. MongoDB must support multi-document transactions (replica set or sharded cluster). The included Compose setup configures a single-node replica set for local development; production must use a transaction-capable MongoDB topology. Duplicate organization-scoped receipt codes are rejected.
