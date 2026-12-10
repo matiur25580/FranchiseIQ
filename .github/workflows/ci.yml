@@ -16,6 +16,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Audit installed dependency tree
+        run: npm audit --no-package-lock --audit-level=high
       - run: npm run typecheck
       - name: Lint available workspaces
         run: npm run lint --workspaces --if-present
