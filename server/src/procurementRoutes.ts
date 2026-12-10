@@ -57,7 +57,7 @@ router.post("/purchase-orders/:id/receipts",permit(...roles),asyncRoute(async(re
     movements.push({organizationId:org,locationId:order.locationId,itemId:item._id,delta:line.quantity,reason:"purchase_order_receipt",reference:receipt.receiptCode,actorId:req.session!.userId});
    }
    await InventoryMovement.insertMany(movements,{session});
-   order.lines=plan.lines as any;
+   for(let index=0;index<plan.lines.length;index++)(order.lines as any)[index].receivedQuantity=plan.lines[index].receivedQuantity;
    order.status=plan.status;
    if(plan.fullyReceived&&!order.fullyReceivedAt)order.fullyReceivedAt=new Date();
    await order.save({session});
