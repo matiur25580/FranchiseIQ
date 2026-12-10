@@ -29,7 +29,7 @@ FranchiseIQ is designed for franchise headquarters, regional managers and franch
 ## Local development
 Requirements: Node.js 22+, npm, and MongoDB 7+.
 
-1. Copy .env.example to .env.
+1. Copy .env.example to .env. The example JWT secret is a development-only placeholder; production startup rejects missing, known-default, and recognizable placeholder values. Supply a unique random JWT_SECRET of at least 32 characters from your production secret manager.
 2. Start MongoDB locally or run docker compose up -d mongo.
 3. Run npm install.
 4. Run npm run dev.
@@ -118,3 +118,10 @@ The following 12 vertically arranged panels are **illustrative mockups** using f
 
 ## Roadmap and production readiness
 The milestone sections above remain the source of truth for delivered capabilities. Future candidates include secure supplier portals, accounting/POS/HRIS integrations, notification delivery, controlled evidence storage, advanced regional benchmarking, observability and disaster-recovery exercises. These are not claimed as implemented.
+
+
+## Dependency security
+- Mongoose is maintained on the patched 8.24.10 line to address published query-sanitization and projection-sanitization advisories.
+- Vite is maintained on the patched 6.4.6 line to address the critical Vite dev-server remote-code-execution advisory.
+- CI runs an npm audit gate and fails for high or critical dependency advisories. Because this repository currently has no committed package lock, the audit evaluates the resolved dependency tree from the manifests; deterministic lockfile adoption remains a separate follow-up.
+- Production startup rejects the built-in development JWT secret, missing secrets, and recognizable placeholders. Use a unique, randomly generated secret from a production secret manager; do not commit production credentials.
